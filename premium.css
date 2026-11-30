@@ -546,3 +546,45 @@ dialog.od::backdrop{background:rgba(4,21,29,.74);-webkit-backdrop-filter:blur(4p
 [dir="rtl"] .route-stops{padding:0 34px 0 0}
 [dir="rtl"] .route-stops::before{left:auto;right:7px}
 [dir="rtl"] .route-stops li::before{left:auto;right:-34px}
+
+/* ---- Tombol pesan yang selalu tampil + animasi ---- */
+.kst-sticky{position:fixed;z-index:35;right:20px;bottom:calc(20px + env(safe-area-inset-bottom,0px));display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:0 24px 0 26px;border:0;border-radius:999px;background:var(--pink);color:#2a0f06;font:700 1.02rem var(--sans);cursor:pointer;overflow:hidden;box-shadow:0 14px 34px rgba(0,0,0,.45);opacity:0;transform:translateY(18px);transition:opacity .45s,transform .45s cubic-bezier(.2,.8,.2,1),background .2s;animation:kst-pulse 2.8s ease-out infinite}
+.kst-sticky.on{opacity:1;transform:none}
+.kst-sticky:hover{background:var(--pink2)}
+.kst-sticky:active{transform:scale(.97)}
+.kst-sticky svg{transition:transform .25s}
+.kst-sticky:hover svg{transform:translateX(4px)}
+.kst-sticky::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:40%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-20deg);animation:kst-shine 5s ease-in-out infinite}
+body.lock .kst-sticky,.mnav.on~.kst-sticky{display:none}
+@keyframes kst-pulse{0%{box-shadow:0 14px 34px rgba(0,0,0,.45),0 0 0 0 rgba(241,185,163,.6)}70%,100%{box-shadow:0 14px 34px rgba(0,0,0,.45),0 0 0 20px rgba(241,185,163,0)}}
+@keyframes kst-shine{0%,62%{left:-60%}100%{left:130%}}
+@media (max-width:700px){
+  .kst-sticky{left:14px;right:14px;min-height:58px}
+  body{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+}
+
+/* Muncul halus saat digulir */
+.kst-reveal{opacity:0;transform:translateY(26px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
+.kst-reveal.kst-in{opacity:1;transform:none}
+.booking-next.kst-reveal{transform:translateY(26px) rotate(-.4deg)}
+.booking-next.kst-reveal.kst-in{transform:rotate(-.4deg)}
+@media (max-width:600px){.booking-next.kst-reveal,.booking-next.kst-reveal.kst-in{transform:none}.booking-next.kst-reveal:not(.kst-in){transform:translateY(26px)}}
+
+/* Latar hero bergeser pelan */
+.hero{animation:kst-pan 26s ease-in-out infinite alternate}
+@keyframes kst-pan{from{background-position:0 0,0 0,50% 58%}to{background-position:0 0,0 0,50% 44%}}
+
+/* Formulir pesanan */
+dialog.od[open]{animation:kst-pop .38s cubic-bezier(.2,.8,.2,1)}
+dialog.od[open]::backdrop{animation:kst-fade .3s ease}
+@keyframes kst-pop{from{opacity:0;transform:translateY(24px) scale(.97)}to{opacity:1;transform:none}}
+@keyframes kst-fade{from{opacity:0}to{opacity:1}}
+.od label{display:block;font-weight:700;margin-bottom:4px}
+.od input,.od select,.od textarea{width:100%;min-height:48px;padding:12px 14px;border:1px solid #c9bfa9;border-radius:14px;background:#fff;color:#10232d;font:1rem var(--sans)}
+.od textarea{min-height:84px}
+.od input:focus,.od select:focus,.od textarea:focus{outline:3px solid var(--gold);outline-offset:1px}
+@media (prefers-reduced-motion:reduce){
+  .kst-sticky,.kst-sticky::after,.hero,dialog.od[open],dialog.od[open]::backdrop{animation:none}
+  .kst-sticky{transition:none}
+}
+.od label{text-transform:none;letter-spacing:0;font-size:1rem;font-weight:700;color:#10232d}
