@@ -516,3 +516,33 @@ dialog.od::backdrop{background:rgba(4,21,29,.74);-webkit-backdrop-filter:blur(4p
 @media (prefers-reduced-motion:reduce){
   .hero .eyebrow,.hero h1,.hero .lead,.facts,.cari,.hero-cta-note{animation:none}
 }
+
+
+/* ---- Rute: tab pil + garis titik-titik (sama seperti desain contoh) ---- */
+.rute{background:var(--bay);border-color:rgba(244,234,217,.12)}
+.route-tabs{display:flex!important;flex-wrap:wrap;gap:10px;margin:0 0 30px}
+.route-tabs button{min-height:48px;padding:10px 22px;border-radius:999px;border:1px solid rgba(244,234,217,.22);background:transparent;color:var(--sand);font:600 .98rem var(--sans);cursor:pointer;transition:background .2s,color .2s}
+.route-tabs button:hover{background:rgba(244,234,217,.08)}
+.route-tabs button[aria-selected="true"]{background:var(--sand);border-color:var(--sand);color:var(--deep)}
+.route-slides{display:block}
+.route-slide,.route-slide+.route-slide{background:transparent;border:0;box-shadow:none;padding:0}
+.route-slide-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(28px,6vw,80px);align-items:start}
+.route-slide .sec-head{margin-bottom:0}
+.route-stops{list-style:none;position:relative;padding:0 0 0 34px;margin:0}
+.route-stops::before{content:"";position:absolute;left:7px;top:10px;bottom:10px;width:2px;background:repeating-linear-gradient(180deg,var(--gold) 0 7px,transparent 7px 14px)}
+.route-stops li,.route-slide .route-stops li{display:block;position:relative;padding:0 0 28px;border:0}
+.route-stops li:last-child{padding-bottom:0}
+.route-stops li::before{content:"";position:absolute;left:-34px;top:7px;width:16px;height:16px;border-radius:50%;background:var(--bay);border:2px solid var(--pink)}
+.route-stops li>b{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.route-stops h3{font-family:var(--serif);font-size:1.3rem;font-weight:600}
+.route-stops p{font-size:.98rem}
+.route-time{color:var(--gold2);font-weight:600}
+@media (max-width:900px){.route-slide-grid{grid-template-columns:1fr}}
+@media (max-width:760px){
+  .route-tabs{flex-wrap:nowrap;overflow-x:auto;margin-inline:-6px;padding:0 6px 6px;scrollbar-width:none}
+  .route-tabs button{white-space:nowrap;background:transparent;border-color:rgba(244,234,217,.22);color:var(--sand)}
+  .route-tabs button[aria-selected="true"]{background:var(--sand);border-color:var(--sand);color:var(--deep)}
+}
+[dir="rtl"] .route-stops{padding:0 34px 0 0}
+[dir="rtl"] .route-stops::before{left:auto;right:7px}
+[dir="rtl"] .route-stops li::before{left:auto;right:-34px}

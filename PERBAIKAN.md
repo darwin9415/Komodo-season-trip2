@@ -37,3 +37,4 @@ Catatan:
 2. premium.js menambah kelas `scrolled` pada body untuk header. Semua halaman memuat premium.css?v=2 dan premium.js?v=2 agar cache browser diperbarui.
 3. Struktur HTML, kapal.json, terjemahan, formulir, dan SEO tidak diubah. Salinan CSS sebelumnya tidak disertakan; untuk kembali, hapus bagian "v2" di akhir premium.css dan baris @import di paling atas.
 4. Garis kecil di bawah tombol bahasa (efek samping gaya `details` umum) dihapus.
+5. Rute perjalanan kini memakai tab pil di semua ukuran layar dan garis titik-titik bergaya timeline (premium.js dan premium.css). Semua langkah, jam, dan teks rute tetap ada. Nomor urut disembunyikan secara visual tetapi tetap terbaca oleh pembaca layar. Versi cache menjadi ?v=3.
