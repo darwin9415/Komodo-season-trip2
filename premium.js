@@ -79,3 +79,10 @@
   if (compact.addEventListener) compact.addEventListener('change', updateMode);
   else if (compact.addListener) compact.addListener(updateMode);
 })();
+
+/* kst-scrolled: header menjadi kaca gelap setelah halaman digulir */
+(() => {
+  const on = () => document.body.classList.toggle('scrolled', window.scrollY > 40);
+  on();
+  window.addEventListener('scroll', on, { passive: true });
+})();
