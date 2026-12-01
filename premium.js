@@ -172,8 +172,9 @@
   const btn = document.createElement('button');
   btn.type = 'button';
   btn.className = 'kst-sticky';
-  btn.innerHTML = '<span class="kst-txt"></span><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
-  btn.querySelector('.kst-txt').textContent = text;
+  btn.innerHTML = '<svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/><path d="M8.5 12h.01M12 12h.01M15.5 12h.01" stroke-width="2.6"/></svg>';
+  btn.setAttribute('aria-label', text);
+  btn.title = text;
   btn.addEventListener('click', () => startOrder(0, {}));
   document.body.append(btn);
   setTimeout(() => btn.classList.add('on'), 700);

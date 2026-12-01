@@ -588,3 +588,46 @@ dialog.od[open]::backdrop{animation:kst-fade .3s ease}
   .kst-sticky{transition:none}
 }
 .od label{text-transform:none;letter-spacing:0;font-size:1rem;font-weight:700;color:#10232d}
+
+/* ---- Tombol pesan: hanya ikon, bulat ---- */
+.kst-sticky{width:62px;height:62px;min-height:0;padding:0;right:18px;gap:0}
+.kst-sticky:hover svg{transform:scale(1.1) rotate(-6deg)}
+@media (max-width:700px){
+  .kst-sticky{left:auto;right:16px;min-height:0}
+  body{padding-bottom:0}
+}
+
+/* ---- Rute sehari (.stops) memakai gaya garis titik yang sama ---- */
+.stops{list-style:none;position:relative;padding:0 0 0 34px;margin:0}
+.stops::before{content:"";position:absolute;left:7px;top:10px;bottom:10px;width:2px;background:repeating-linear-gradient(180deg,var(--gold) 0 7px,transparent 7px 14px)}
+.stops li,.route-slide .stops li{display:block;position:relative;padding:0 0 28px;border:0}
+.stops li:last-child{padding-bottom:0}
+.stops li::before{content:"";position:absolute;left:-34px;top:7px;width:16px;height:16px;border-radius:50%;background:var(--bay);border:2px solid var(--pink)}
+.stops li>b{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.stops h3{font-family:var(--serif);font-size:1.3rem;font-weight:600;color:#f7f5ef}
+.stops p{font-size:.98rem;color:#dce6e8}
+[dir="rtl"] .stops{padding:0 34px 0 0}
+[dir="rtl"] .stops::before{left:auto;right:7px}
+[dir="rtl"] .stops li::before{left:auto;right:-34px}
+
+/* ---- Animasi lembut untuk rute ---- */
+.route-stops::after,.stops::after{content:"";position:absolute;left:3px;top:6px;width:10px;height:10px;border-radius:50%;background:var(--pink);box-shadow:0 0 14px 4px rgba(241,185,163,.55);opacity:0;animation:kst-sail 6s ease-in-out 1.4s infinite;pointer-events:none}
+[dir="rtl"] .route-stops::after,[dir="rtl"] .stops::after{left:auto;right:3px}
+@keyframes kst-sail{0%{top:6px;opacity:0}12%{opacity:.9}88%{opacity:.9}100%{top:calc(100% - 16px);opacity:0}}
+.route-slide:not([hidden]) .route-stops::before,.route-slide:not([hidden]) .stops::before{transform-origin:top;animation:kst-line 1s cubic-bezier(.3,.7,.2,1) both}
+.route-slide:not([hidden]) li{animation:kst-step .7s cubic-bezier(.2,.7,.2,1) both}
+.route-slide:not([hidden]) li:nth-child(1){animation-delay:.05s}
+.route-slide:not([hidden]) li:nth-child(2){animation-delay:.18s}
+.route-slide:not([hidden]) li:nth-child(3){animation-delay:.31s}
+.route-slide:not([hidden]) li:nth-child(4){animation-delay:.44s}
+.route-slide:not([hidden]) li:nth-child(5){animation-delay:.57s}
+.route-slide:not([hidden]) li:nth-child(6){animation-delay:.7s}
+.route-slide:not([hidden]) li:nth-child(n+7){animation-delay:.8s}
+.route-slide:not([hidden]) li::before{animation:kst-dot .6s cubic-bezier(.3,1.6,.5,1) both;animation-delay:inherit}
+.route-slide:not([hidden]) .sec-head{animation:kst-step .7s cubic-bezier(.2,.7,.2,1) both}
+@keyframes kst-line{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+@keyframes kst-step{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes kst-dot{from{transform:scale(0)}to{transform:scale(1)}}
+@media (prefers-reduced-motion:reduce){
+  .route-stops::after,.stops::after,.route-slide li,.route-slide li::before,.route-slide .sec-head,.route-stops::before,.stops::before{animation:none!important}
+}
